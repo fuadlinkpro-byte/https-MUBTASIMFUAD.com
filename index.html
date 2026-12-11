@@ -16,12 +16,13 @@
 
   <!-- Open Graph Metadata -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mubtasim Fuad" />
   <meta property="og:title" content="Mubtasim Fuad | HR, Admin &amp; Compliance Executive" />
   <meta
     property="og:description"
     content="Explore Mubtasim Fuad's professional portfolio, featuring HR management, administration, statutory compliance, recruitment, professional experience and education."
   />
-  <meta property="og:image" content="images/mubtasim-fuad.jpg" />
+  <meta property="og:image" content="images/mubtasim-fuad-profile.png" />
 
   <!-- Typography (with clean system font fallbacks) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -137,6 +138,43 @@ ul {
   width: min(92%, var(--container-max));
   margin-inline: auto;
 }
+
+body[data-theme="navy"] {
+  --white: #0a1324;
+  --surface-muted: #101d35;
+  --text-main: #f3f6fb;
+  --text-muted: #c3ccda;
+  --border-subtle: #42516a;
+}
+
+body[data-theme="warm"] {
+  --gold: #a97925;
+  --gold-dark: #85601c;
+  --surface-muted: #fbf7ef;
+}
+
+body[data-theme="high-contrast"] {
+  --navy: #000000;
+  --gold: #f2c14e;
+  --text-main: #111111;
+  --text-muted: #333333;
+  --border-subtle: #555555;
+}
+
+body[data-layout="compact"] { --container-max: 980px; }
+body[data-layout="wide"] { --container-max: 1360px; }
+
+.portfolio-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: .8rem;
+  color: var(--gold);
+  font-size: .88rem;
+  font-weight: 600;
+}
+
+.portfolio-social:empty { display: none; }
 
 .section {
   padding-block: 4.5rem;
@@ -374,6 +412,40 @@ ul {
 
 .nav-cta-item {
   margin-top: 0.6rem;
+}
+
+.owner-settings-item {
+  margin-top: 0.6rem;
+}
+
+.owner-settings-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 42px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgba(200, 164, 93, 0.75);
+  border-radius: 8px;
+  background: rgba(200, 164, 93, 0.12);
+  color: var(--gold);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.owner-settings-button:hover {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.owner-settings-button svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* Checked State for Mobile Nav */
@@ -1375,391 +1447,6 @@ ul {
   margin-top: 1rem;
 }
 
-.voice-introduction {
-  margin: 0 0 2.5rem;
-  padding: clamp(1.25rem, 3vw, 2rem);
-  border: 1px solid rgba(200, 164, 93, 0.38);
-  border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, #ffffff 0%, #f5f6f8 100%);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.2);
-  color: var(--navy);
-}
-
-.voice-introduction-header {
-  margin-bottom: 1.35rem;
-  text-align: center;
-}
-
-.voice-introduction-heading {
-  color: var(--navy);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.voice-introduction-subtitle {
-  margin-top: 0.35rem;
-  color: #526075;
-  font-size: 0.9rem;
-}
-
-.voice-player {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 1rem;
-  max-width: 860px;
-  margin-inline: auto;
-  padding: 1.15rem;
-  border: 1px solid rgba(16, 29, 53, 0.08);
-  border-radius: 16px;
-  background: #ffffff;
-  box-shadow: 0 10px 28px rgba(16, 29, 53, 0.1);
-}
-
-.voice-play-button {
-  display: grid;
-  width: 54px;
-  height: 54px;
-  flex: 0 0 54px;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: var(--navy);
-  color: #ffffff;
-  cursor: pointer;
-  transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
-}
-
-.voice-play-button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  background: #1a2c4e;
-  box-shadow: 0 8px 18px rgba(16, 29, 53, 0.2);
-}
-
-.voice-play-button:disabled {
-  opacity: 0.48;
-  cursor: not-allowed;
-}
-
-.voice-play-button svg {
-  width: 21px;
-  height: 21px;
-  fill: currentColor;
-}
-
-.voice-player-content {
-  min-width: 0;
-}
-
-.voice-player-title {
-  overflow: hidden;
-  color: var(--navy);
-  font-size: 0.94rem;
-  font-weight: 700;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.voice-waveform {
-  display: block;
-  width: 100%;
-  height: 38px;
-  margin: 0.55rem 0 0.35rem;
-  overflow: visible;
-}
-
-.voice-waveform-base,
-.voice-waveform-progress {
-  fill: none;
-  stroke-linecap: round;
-  stroke-width: 2.7;
-}
-
-.voice-waveform-base {
-  stroke: #d7dce4;
-}
-
-.voice-waveform-progress {
-  stroke: var(--gold);
-  clip-path: url(#voice-wave-clip);
-}
-
-.voice-player-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.voice-time {
-  flex: 0 0 auto;
-  color: #526075;
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.voice-seek,
-.voice-volume {
-  width: 100%;
-  height: 24px;
-  margin: 0;
-  accent-color: var(--gold-dark);
-  cursor: pointer;
-}
-
-.voice-seek {
-  min-width: 50px;
-}
-
-.voice-volume-group {
-  display: flex;
-  flex: 0 0 118px;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--navy);
-}
-
-.voice-volume-group svg {
-  width: 18px;
-  height: 18px;
-  flex: 0 0 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.7;
-}
-
-.voice-player-status {
-  max-width: 860px;
-  margin: 0.7rem auto 0;
-  color: #526075;
-  font-size: 0.8rem;
-  text-align: center;
-}
-
-.voice-player-status:empty {
-  display: none;
-}
-
-.voice-introduction [hidden] {
-  display: none !important;
-}
-
-@media (max-width: 600px) {
-  .voice-player-controls {
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  .voice-volume-group {
-    flex: 1 1 100%;
-    justify-content: flex-end;
-  }
-}
-
-.recorder-card {
-  padding: 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: var(--radius-lg);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.045));
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.recorder-card [hidden] {
-  display: none !important;
-}
-
-.recorder-heading {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  margin-bottom: 1rem;
-}
-
-.recorder-mic {
-  display: grid;
-  flex: 0 0 48px;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  color: var(--navy-dark);
-  background: var(--gold);
-  border-radius: 50%;
-  transition: transform var(--transition), box-shadow var(--transition);
-}
-
-.recorder-mic svg {
-  width: 23px;
-  height: 23px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.recorder-card:hover .recorder-mic {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(200, 164, 93, 0.3);
-}
-
-.recorder-heading h3 {
-  color: var(--white);
-  font-size: 1rem;
-  line-height: 1.35;
-}
-
-.recorder-heading p {
-  margin-top: 0.2rem;
-  color: var(--text-on-dark-muted);
-  font-size: 0.78rem;
-}
-
-.recorder-status-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin: 0.8rem 0;
-}
-
-.recorder-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--text-on-dark-muted);
-  font-size: 0.82rem;
-}
-
-.recorder-status-dot {
-  width: 9px;
-  height: 9px;
-  background: #8d9aad;
-  border-radius: 50%;
-}
-
-.recorder-card[data-state="recording"] .recorder-status {
-  color: #ffb1b1;
-}
-
-.recorder-card[data-state="recording"] .recorder-status-dot {
-  background: #f04444;
-  box-shadow: 0 0 0 4px rgba(240, 68, 68, 0.16);
-  animation: recorder-pulse 1.2s ease-in-out infinite;
-}
-
-.recorder-card[data-state="paused"] .recorder-status-dot {
-  background: var(--gold);
-}
-
-.recorder-timer {
-  color: var(--white);
-  font-variant-numeric: tabular-nums;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.recorder-visualizer {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  height: 28px;
-  margin: 0.7rem 0;
-}
-
-.recorder-card[data-state="recording"] .recorder-visualizer {
-  display: flex;
-}
-
-.recorder-visualizer span {
-  width: 4px;
-  height: 8px;
-  border-radius: 3px;
-  background: var(--gold);
-  animation: recorder-wave 0.8s ease-in-out infinite alternate;
-}
-
-.recorder-visualizer span:nth-child(2n) { animation-delay: 0.18s; }
-.recorder-visualizer span:nth-child(3n) { animation-delay: 0.36s; }
-
-.recorder-card[data-state="recording"] .recorder-mic {
-  animation: mic-recording 1.5s ease-in-out infinite;
-}
-
-.recorder-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-}
-
-.recorder-button {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  padding: 0.65rem 0.9rem;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 10px;
-  color: var(--white);
-  background: rgba(255, 255, 255, 0.08);
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform var(--transition), background-color var(--transition), border-color var(--transition);
-}
-
-.recorder-button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  border-color: var(--gold);
-  background: rgba(200, 164, 93, 0.16);
-}
-
-.recorder-button:disabled {
-  opacity: 0.48;
-  cursor: not-allowed;
-}
-
-.recorder-button-primary {
-  color: var(--navy-dark);
-  background: var(--gold);
-  border-color: var(--gold);
-}
-
-.recorder-button-primary:hover:not(:disabled) {
-  background: #d7b875;
-}
-
-.recorder-button-danger {
-  border-color: rgba(240, 68, 68, 0.45);
-  color: #ffd1d1;
-}
-
-.recorder-audio {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  margin: 0.85rem 0;
-}
-
-.recorder-privacy,
-.recorder-error {
-  margin-top: 0.75rem;
-  color: var(--text-on-dark-muted);
-  font-size: 0.76rem;
-  line-height: 1.55;
-}
-
-.recorder-error {
-  color: #ffc0c0;
-}
-
 .footer-email {
   font-size: 0.9rem;
   color: var(--text-on-dark-muted);
@@ -1768,6 +1455,114 @@ ul {
 
 .footer-email:hover {
   color: var(--gold);
+}
+
+.footer-voice {
+  max-width: 26rem;
+}
+
+.voice-intro-player {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: center;
+  margin-top: 0.9rem;
+  padding: 0.8rem;
+  border: 1px solid rgba(200, 164, 93, 0.28);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.voice-intro-play {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: var(--navy-dark);
+  background: var(--gold);
+  cursor: pointer;
+}
+
+.voice-intro-play:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.voice-intro-play svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: currentColor;
+}
+
+.voice-intro-main {
+  min-width: 0;
+}
+
+.voice-intro-wave {
+  width: 100%;
+  height: 2.5rem;
+  display: block;
+  margin-bottom: 0.25rem;
+  overflow: visible;
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 2;
+  stroke-linecap: round;
+  clip-path: inset(0);
+}
+
+.voice-intro-wave-progress {
+  stroke: var(--gold);
+  clip-path: url(#voice-intro-wave-progress-clip);
+}
+
+.voice-intro-seek,
+.voice-intro-volume {
+  accent-color: var(--gold);
+}
+
+.voice-intro-seek {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.voice-intro-wave-wrap {
+  position: relative;
+}
+
+.voice-intro-times {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-on-dark-muted);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.voice-intro-volume-row {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  color: var(--text-on-dark-muted);
+  font-size: 0.72rem;
+}
+
+.voice-intro-volume {
+  width: 5.5rem;
+  height: 0.35rem;
+}
+
+.voice-intro-status {
+  min-height: 1.2em;
+  margin-top: 0.45rem;
+  color: var(--text-on-dark-muted);
+  font-size: 0.78rem;
 }
 
 .footer-meta {
@@ -1810,17 +1605,6 @@ ul {
   transform: translateY(-2px);
 }
 
-@keyframes recorder-pulse {
-  50% { box-shadow: 0 0 0 7px rgba(240, 68, 68, 0.06); }
-}
-
-@keyframes recorder-wave {
-  to { height: 24px; }
-}
-
-@keyframes mic-recording {
-  50% { box-shadow: 0 0 0 8px rgba(200, 164, 93, 0.12); }
-}
 
 /* ==================== ANIMATIONS ==================== */
 @keyframes fadeUp {
@@ -1885,10 +1669,6 @@ ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .footer-recorder {
-    grid-column: 1 / -1;
-  }
-
   .timeline-header {
     flex-direction: row;
     align-items: flex-start;
@@ -1924,7 +1704,7 @@ ul {
   }
 
   .footer-grid {
-    grid-template-columns: 1fr 0.8fr 1.35fr;
+    grid-template-columns: 1fr 0.8fr 1fr;
     gap: 2rem;
   }
 
@@ -1934,7 +1714,6 @@ ul {
     justify-content: space-between;
   }
 
-  .footer-recorder { grid-column: auto; }
 }
 
 /* Desktop Navigation */
@@ -1982,6 +1761,10 @@ ul {
   .nav-cta-item {
     margin-top: 0;
     margin-left: 0.4rem;
+  }
+
+  .owner-settings-item {
+    margin-top: 0;
   }
 }
 
@@ -2273,6 +2056,15 @@ ul {
           <li><a href="#languages" class="nav-link">Languages</a></li>
           <li><a href="#references" class="nav-link">References</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
+          <li id="owner-settings-item" class="owner-settings-item" hidden>
+            <a href="/owner" class="owner-settings-button" aria-label="Open owner settings">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.42 1.42-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V20h-2v-.48A1.7 1.7 0 0 0 12.35 18a1.7 1.7 0 0 0-1.88.34l-.06.06-1.42-1.42.06-.06A1.7 1.7 0 0 0 9.39 15a1.7 1.7 0 0 0-1.56-1.03H7.35v-2h.48A1.7 1.7 0 0 0 9.39 10.9a1.7 1.7 0 0 0-.34-1.88l-.06-.06L10.41 7.54l.06.06a1.7 1.7 0 0 0 1.88.34A1.7 1.7 0 0 0 13.38 6.38V5.9h2v.48a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06 1.42 1.42-.06.06a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.56 1.03h.48v2h-.48A1.7 1.7 0 0 0 19.4 15z"></path>
+              </svg>
+              <span>Settings</span>
+            </a>
+          </li>
           <li class="nav-cta-item">
             <a
               href="assets/Mubtasim-Fuad-CV.pdf"
@@ -2912,90 +2704,38 @@ ul {
           </ul>
         </nav>
 
-        <section class="footer-column footer-recorder" aria-labelledby="voice-note-heading">
-          <h2 class="footer-column-title">Voice Message Recorder</h2>
-          <div class="recorder-card" id="voice-recorder" data-state="idle">
-            <div class="recorder-heading">
-              <span class="recorder-mic" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <rect x="9" y="2" width="6" height="12" rx="3"></rect>
-                  <path d="M5 10v2a7 7 0 0014 0v-2M12 19v3m-4 0h8"></path>
+        <section class="footer-column footer-voice" aria-label="Personal voice introduction">
+          <h2 class="footer-column-title">Voice Introduction</h2>
+          <div class="voice-intro-player">
+            <button class="voice-intro-play" id="voice-intro-play" type="button" aria-label="Play introduction" disabled>
+              <svg id="voice-intro-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+            </button>
+            <div class="voice-intro-main">
+              <div class="voice-intro-wave-wrap">
+                <svg class="voice-intro-wave" viewBox="0 0 260 40" preserveAspectRatio="none" aria-hidden="true">
+                  <g id="voice-intro-wave-base"></g>
+                  <clipPath id="voice-intro-wave-progress-clip">
+                    <rect id="voice-intro-wave-clip" x="0" y="0" width="0" height="40"></rect>
+                  </clipPath>
+                  <g id="voice-intro-wave-progress" class="voice-intro-wave-progress"></g>
                 </svg>
-              </span>
-              <div>
-                <h3 id="voice-note-heading">Leave Me a Voice Message</h3>
-                <p class="footer-subtitle">Have something to discuss? Record a quick voice message and let me hear from you.</p>
+                <input class="voice-intro-seek" id="voice-intro-seek" type="range" min="0" max="100" value="0" aria-label="Seek introduction" disabled>
+              </div>
+              <div class="voice-intro-times">
+                <span id="voice-intro-current">0:00</span>
+                <span id="voice-intro-duration">0:00</span>
               </div>
             </div>
-
-            <div class="recorder-status-row">
-              <p class="recorder-status" id="recorder-status" aria-live="polite">
-                <span class="recorder-status-dot" aria-hidden="true"></span>
-                <span id="recorder-status-text">Ready to record</span>
-              </p>
-              <span class="recorder-timer" id="recorder-timer" aria-label="Recording time">00:00</span>
+            <div class="voice-intro-volume-row">
+              <label for="voice-intro-volume">Volume</label>
+              <input class="voice-intro-volume" id="voice-intro-volume" type="range" min="0" max="1" step="0.05" value="0.8">
             </div>
-
-            <div class="recorder-visualizer" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span>
-            </div>
-
-            <p class="recorder-error" id="recorder-error" role="alert" hidden></p>
-
-            <audio class="recorder-audio" id="recorder-audio" controls preload="metadata" hidden>
-              Your browser does not support audio playback.
-            </audio>
-
-            <div class="recorder-controls">
-              <button class="recorder-button recorder-button-primary" id="record-start" type="button">Start Recording</button>
-              <button class="recorder-button" id="record-pause" type="button" hidden>Pause Recording</button>
-              <button class="recorder-button recorder-button-primary" id="record-resume" type="button" hidden>Resume Recording</button>
-              <button class="recorder-button recorder-button-danger" id="record-stop" type="button" hidden>Stop Recording</button>
-              <button class="recorder-button" id="play-recording" type="button" hidden>Play Recording</button>
-              <button class="recorder-button" id="pause-playback" type="button" hidden>Pause Playback</button>
-              <button class="recorder-button" id="delete-recording" type="button" hidden>Delete Recording</button>
-              <button class="recorder-button recorder-button-primary" id="download-recording" type="button" hidden>Download Voice Note</button>
-            </div>
-            <p class="recorder-privacy">
-              Your recording stays in this browser and is never uploaded. Download it if you want to keep it.
-              Microphone access requires HTTPS or localhost.
-            </p>
+            <audio id="voice-intro-audio" preload="metadata" src="/mubtasim-voice-introduction.mp3"></audio>
           </div>
+          <p class="voice-intro-status" id="voice-intro-status" role="status" aria-live="polite"></p>
         </section>
-      </div>
 
-      <section class="voice-introduction" aria-labelledby="voice-introduction-heading">
-        <header class="voice-introduction-header">
-          <h2 class="voice-introduction-heading" id="voice-introduction-heading">LISTEN TO MY INTRODUCTION</h2>
-          <p class="voice-introduction-subtitle">Get to know me through my personal voice introduction.</p>
-        </header>
-        <div class="voice-player">
-          <button class="voice-play-button" id="voice-intro-play" type="button" aria-label="Play introduction" disabled>
-            <svg id="voice-intro-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
-          </button>
-          <div class="voice-player-content">
-            <p class="voice-player-title">Mubtasim Fuad – Personal Introduction</p>
-            <svg class="voice-waveform" id="voice-intro-waveform" viewBox="0 0 260 40" preserveAspectRatio="none" role="img" aria-label="Audio waveform">
-              <defs><clipPath id="voice-wave-clip"><rect id="voice-intro-wave-clip" x="0" y="0" width="0" height="40"></rect></clipPath></defs>
-              <g class="voice-waveform-base" id="voice-intro-wave-base"></g>
-              <g class="voice-waveform-progress" id="voice-intro-wave-progress"></g>
-            </svg>
-            <div class="voice-player-controls">
-              <span class="voice-time" id="voice-intro-current" aria-label="Current playback time">0:00</span>
-              <input class="voice-seek" id="voice-intro-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek introduction" disabled>
-              <span class="voice-time" id="voice-intro-duration" aria-label="Total duration">0:00</span>
-              <label class="voice-volume-group" aria-label="Volume">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4z"></path><path d="M16 9a5 5 0 010 6m2-9a9 9 0 010 12"></path></svg>
-                <input class="voice-volume" id="voice-intro-volume" type="range" min="0" max="1" value="0.8" step="0.01" aria-label="Volume level">
-              </label>
-            </div>
-          </div>
-        </div>
-        <p class="voice-player-status" id="voice-intro-status" role="status" aria-live="polite"></p>
-        <audio id="voice-intro-audio" preload="metadata"></audio>
-      </section>
+      </div>
 
       <div class="footer-meta">
         <div>
@@ -3012,288 +2752,346 @@ ul {
       </div>
     </div>
   </footer>
-  <main class="owner-view" id="owner-view" aria-label="Owner management">
-    <section class="owner-card" id="owner-login-card" aria-labelledby="owner-login-title">
-      <h1 id="owner-login-title">Owner sign in</h1>
-      <p>Sign in to manage the personal voice introduction.</p>
-      <form id="owner-login-form">
-        <label for="owner-username">Username</label>
-        <input id="owner-username" name="username" autocomplete="username" required maxlength="120">
-        <label for="owner-password">Password</label>
-        <input id="owner-password" name="password" type="password" autocomplete="current-password" required>
-        <div class="owner-form-actions"><button type="submit">Sign in</button></div>
-      </form>
-      <p class="owner-message" id="owner-login-message" role="status" aria-live="polite"></p>
-    </section>
-
-    <section class="owner-card" id="owner-dashboard-card" hidden aria-labelledby="owner-dashboard-title">
-      <div class="owner-dashboard-header">
-        <div>
-          <h1 id="owner-dashboard-title">Voice introduction</h1>
-          <p>Signed in as <strong id="owner-name"></strong></p>
-        </div>
-        <button type="button" class="secondary" id="owner-logout-button">Sign out</button>
-      </div>
-      <div class="owner-upload-box">
-        <h2>Upload or replace voice note</h2>
-        <p class="owner-upload-note">Choose an MP3, WAV, OGG, or M4A file up to 20 MB. New uploads are saved as drafts and remain private until published.</p>
-        <form id="owner-upload-form">
-          <label for="owner-audio-file">Voice note</label>
-          <input id="owner-audio-file" name="audio" type="file" accept=".mp3,.wav,.ogg,.m4a,audio/mpeg,audio/wav,audio/ogg,audio/mp4" required>
-          <audio id="owner-upload-preview" controls preload="metadata" hidden></audio>
-          <div class="owner-form-actions"><button type="submit" id="owner-save-button">Save voice note</button></div>
-        </form>
-        <p class="owner-message" id="owner-upload-message" role="status" aria-live="polite"></p>
-      </div>
-      <div>
-        <h2>Saved voice notes</h2>
-        <div class="owner-records" id="owner-audio-records" aria-live="polite"></div>
-        <p class="owner-message" id="owner-records-message" role="status" aria-live="polite"></p>
-      </div>
-    </section>
-  </main>
+  <script>if (window.location.hash === '#owner') window.location.replace('/owner');</script>
   <script>
     (() => {
       "use strict";
 
-      const isOwnerView = window.location.pathname === "/owner" || window.location.hash === "#owner";
-      if (!isOwnerView) return;
-
-      document.body.classList.add("owner-mode");
-      document.title = "Owner Audio Management | Mubtasim Fuad";
-
-      const loginCard = document.getElementById("owner-login-card");
-      const dashboardCard = document.getElementById("owner-dashboard-card");
-      const loginForm = document.getElementById("owner-login-form");
-      const loginMessage = document.getElementById("owner-login-message");
-      let csrfToken = "";
-      let localPreviewUrl = "";
-
-      const showMessage = (element, text, kind) => {
-        element.textContent = text || "";
-        element.dataset.kind = kind || "";
+      const setText = (selector, value) => {
+        if (typeof value !== "string") return;
+        document.querySelectorAll(selector).forEach((element) => { element.textContent = value; });
       };
-
-      const request = async (url, options = {}) => {
-        const headers = { ...(options.headers || {}) };
-        if (csrfToken && options.method && options.method !== "GET") {
-          headers["X-CSRF-Token"] = csrfToken;
-        }
-        const response = await fetch(url, {
-          credentials: "same-origin",
-          ...options,
-          headers
-        });
-        const payload = await response.json();
-        if (!response.ok) {
-          const error = new Error(payload.error || "The request could not be completed.");
-          error.status = response.status;
-          throw error;
-        }
-        return payload;
+      const element = (tag, className, value) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (typeof value === "string") node.textContent = value;
+        return node;
       };
-
-      const getCsrfToken = async () => {
-        const result = await request("/api/admin/csrf");
-        csrfToken = result.token;
-      };
-
-      const formatBytes = (size) => `${(size / (1024 * 1024)).toFixed(2)} MB`;
-
-      const refreshAudioList = async () => {
-        const list = document.getElementById("owner-audio-records");
-        const message = document.getElementById("owner-records-message");
-        list.replaceChildren();
-        try {
-          const result = await request("/api/admin/audio");
-          if (!result.audio.length) {
-            showMessage(message, "No voice notes have been saved yet.", "");
-            return;
+      const renderExperience = (records, managed) => {
+        if (!Array.isArray(records) || (!records.length && !managed)) return;
+        const timeline = document.querySelector("#experience .timeline");
+        if (!timeline) return;
+        const fragment = document.createDocumentFragment();
+        records.forEach((record) => {
+          if (!record || typeof record !== "object") return;
+          const item = element("article", "timeline-item");
+          item.append(element("div", "timeline-marker"));
+          const card = element("div", "timeline-card");
+          const header = element("div", "timeline-header");
+          const identity = element("div");
+          if (record.current) identity.append(element("span", "role-badge", "Current Role"));
+          identity.append(element("h3", "timeline-role", String(record.role || "")));
+          identity.append(element("p", "timeline-org", [record.company, record.location].filter(Boolean).join(", ")));
+          header.append(identity, element("span", "timeline-date", String(record.dates || "")));
+          card.append(header);
+          if (record.description) card.append(element("p", "company-note", String(record.description)));
+          if (Array.isArray(record.responsibilities) && record.responsibilities.length) {
+            card.append(element("h4", "responsibilities-heading", "Key Responsibilities"));
+            const list = element("ul", "responsibility-list");
+            record.responsibilities.forEach((line) => list.append(element("li", "", String(line))));
+            card.append(list);
           }
-          showMessage(message, "", "");
-          result.audio.forEach((record) => {
-            const item = document.createElement("article");
-            item.className = "owner-record";
+          item.append(card);
+          fragment.append(item);
+        });
+        timeline.replaceChildren(fragment);
+      };
+      const renderEducation = (records, managed) => {
+        if (!Array.isArray(records) || (!records.length && !managed)) return;
+        const grid = document.querySelector("#education .education-grid");
+        if (!grid) return;
+        const fragment = document.createDocumentFragment();
+        records.forEach((record) => {
+          if (!record || typeof record !== "object") return;
+          const card = element("article", `edu-card${record.featured ? " edu-card-featured" : ""}`);
+          const top = element("div", "edu-top");
+          if (record.status) top.append(element("span", `edu-status${record.ongoing ? " edu-status-ongoing" : ""}`, String(record.status)));
+          if (record.level) top.append(element("span", "edu-level", String(record.level)));
+          card.append(top, element("h3", "edu-degree", String(record.degree || "")), element("p", "edu-institution", String(record.institution || "")));
+          const footer = element("div", "edu-footer");
+          if (record.result) footer.append(element("span", "edu-result", String(record.result)));
+          card.append(footer);
+          fragment.append(card);
+        });
+        grid.replaceChildren(fragment);
+      };
+      const renderCards = (selector, values, className, labelKey, secondaryKey, managed) => {
+        if (!Array.isArray(values) || (!values.length && !managed)) return;
+        const grid = document.querySelector(selector);
+        if (!grid) return;
+        const fragment = document.createDocumentFragment();
+        values.forEach((value) => {
+          const record = typeof value === "string" ? { name: value } : value;
+          if (!record || typeof record !== "object") return;
+          const card = element("article", className);
+          const label = record[labelKey] || record.name || record.title || "";
+          card.append(element("h3", "", String(label)));
+          const secondary = record[secondaryKey] || record.level || record.proficiency || record.description || "";
+          if (secondary) card.append(element("p", "", String(secondary)));
+          fragment.append(card);
+        });
+        grid.replaceChildren(fragment);
+      };
+      const renderReferences = (records, managed) => {
+        if (!Array.isArray(records) || (!records.length && !managed)) return;
+        const grid = document.querySelector("#references .references-grid");
+        if (!grid) return;
+        const fragment = document.createDocumentFragment();
+        records.forEach((record) => {
+          if (!record || typeof record !== "object") return;
+          const card = element("article", "reference-card");
+          const header = element("div", "reference-header");
+          const initials = String(record.name || "").split(/\s+/).slice(0, 2).map((part) => part.charAt(0)).join("").toUpperCase();
+          const identity = element("div");
+          identity.append(element("h3", "", String(record.name || "")));
+          if (record.role) identity.append(element("p", "reference-role", String(record.role)));
+          if (record.organization) identity.append(element("p", "reference-org", String(record.organization)));
+          header.append(element("div", "reference-avatar", initials), identity);
+          card.append(header);
+          const contacts = element("ul", "reference-contact");
+          if (record.email) {
+            const row = element("li");
+            row.append(element("span", "ref-label", "Email:"));
+            const link = element("a", "", String(record.email));
+            link.href = "mailto:" + String(record.email);
+            row.append(link); contacts.append(row);
+          }
+          if (record.phone) {
+            const row = element("li");
+            row.append(element("span", "ref-label", "Phone:"));
+            const link = element("a", "", String(record.phone));
+            link.href = "tel:" + String(record.phone).replace(/[^\d+]/g, "");
+            row.append(link); contacts.append(row);
+          }
+          card.append(contacts);
+          fragment.append(card);
+        });
+        grid.replaceChildren(fragment);
+      };
+      const renderCertifications = (records, managed, main) => {
+        if (!managed && (!Array.isArray(records) || !records.length)) return;
+        let section = document.getElementById("certifications");
+        if (!section) {
+          section = element("section", "section section-light");
+          section.id = "certifications";
+          const container = element("div", "container");
+          const header = element("div", "section-header");
+          header.append(element("span", "section-eyebrow", "Professional Development"), element("h2", "section-title", "Certifications"));
+          container.append(header, element("div", "certification-grid"));
+          section.append(container);
+          main.append(section);
+        }
+        const grid = section.querySelector(".certification-grid");
+        const fragment = document.createDocumentFragment();
+        (records || []).forEach((value) => {
+          const record = typeof value === "string" ? { name: value } : value;
+          if (!record || typeof record !== "object") return;
+          const card = element("article", "edu-card");
+          card.append(element("h3", "edu-degree", String(record.name || record.title || "")));
+          if (record.issuer) card.append(element("p", "edu-institution", String(record.issuer)));
+          if (record.date) card.append(element("span", "edu-result", String(record.date)));
+          fragment.append(card);
+        });
+        grid.replaceChildren(fragment);
+      };
+      const applySettings = (settings, managed) => {
+        const profile = settings.profile || {};
+        setText(".hero-name", profile.name);
+        setText(".brand-text", profile.name);
+        setText(".footer-name", profile.name);
+        setText(".hero-title", profile.title);
+        setText(".footer-role", profile.title);
+        setText(".hero-intro", profile.intro);
+        setText(".about-lead", profile.bio);
+        setText(".badge-dot + span", profile.location);
+        const author = document.querySelector('meta[name="author"]');
+        if (author && profile.name) author.content = profile.name;
+        document.querySelectorAll('.footer-contact a[href^="mailto:"], .contact-info a[href^="mailto:"]').forEach((link) => {
+          if (profile.email) { link.href = "mailto:" + profile.email; link.textContent = profile.email; }
+        });
+        document.querySelectorAll('.footer-contact a[href^="tel:"], .phone-stack a[href^="tel:"]').forEach((link, index) => {
+          const number = index === 1 ? profile.alternatePhone : profile.phone;
+          if (number) { link.href = "tel:" + number.replace(/[^\d+]/g, ""); link.textContent = number; }
+        });
+        document.querySelectorAll(".contact-text").forEach((node) => { if (profile.address) node.textContent = profile.address; });
+        const contactForm = document.querySelector(".contact-form");
+        if (contactForm && profile.email) contactForm.action = "mailto:" + profile.email;
+        if (profile.photoUrl) {
+          const photo = document.querySelector(".photo-frame img");
+          if (photo) { photo.src = profile.photoUrl; photo.alt = "Portrait photograph of " + (profile.name || "Mubtasim Fuad"); }
+        }
+        if (profile.photoRemoved) {
+          const photo = document.querySelector(".photo-frame img");
+          if (photo) photo.hidden = true;
+        }
 
-            const heading = document.createElement("div");
-            heading.className = "owner-record-heading";
-            const name = document.createElement("span");
-            name.className = "owner-record-name";
-            name.textContent = record.originalName;
-            const state = document.createElement("span");
-            state.className = `owner-record-state${record.status === "published" ? " published" : ""}`;
-            state.textContent = record.status;
-            heading.append(name, state);
+        const cv = settings.cv || {};
+        document.querySelectorAll('a[download*="CV"], a[href*="CV.pdf"]').forEach((link) => {
+          if (cv.downloadUrl) { link.href = cv.downloadUrl; link.removeAttribute("download"); }
+          if (cv.removed || cv.publicDownload === false || settings.website?.publicFeatures?.cvDownload === false) { link.hidden = true; link.setAttribute("aria-hidden", "true"); }
+        });
+        if (settings.website?.publicFeatures?.contactForm === false) {
+          const contactForm = document.querySelector(".contact-form-card");
+          if (contactForm) contactForm.hidden = true;
+        }
+        renderExperience(settings.experience, managed.includes("experience"));
+        renderEducation(settings.education, managed.includes("education"));
+        renderCards("#skills .skills-grid", settings.skills, "skill-card", "name", "level", managed.includes("skills"));
+        renderCards("#languages .language-grid", settings.languages, "language-card", "name", "proficiency", managed.includes("languages"));
+        renderReferences(settings.references, managed.includes("references"));
+        const main = document.getElementById("main-content");
+        renderCertifications(settings.certifications, managed.includes("certifications"), main);
+        const social = profile.social || {};
+        let socialLinks = document.querySelector(".portfolio-social");
+        if (!socialLinks) {
+          socialLinks = element("div", "portfolio-social");
+          const footerBrand = document.querySelector(".footer-brand");
+          if (footerBrand) footerBrand.append(socialLinks);
+        }
+        socialLinks.replaceChildren();
+        Object.entries(social).forEach(([name, url]) => {
+          if (typeof url !== "string" || !/^https?:\/\//i.test(url)) return;
+          const link = element("a", "", name.charAt(0).toUpperCase() + name.slice(1));
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer me";
+          socialLinks.append(link);
+        });
 
-            const metadata = document.createElement("p");
-            metadata.className = "owner-record-meta";
-            metadata.textContent = `${record.mimeType} · ${formatBytes(record.size)}`;
+        const appearance = settings.appearance || {};
+        if (/^#[0-9a-f]{6}$/i.test(appearance.navy || "")) document.documentElement.style.setProperty("--navy", appearance.navy);
+        if (/^#[0-9a-f]{6}$/i.test(appearance.gold || "")) document.documentElement.style.setProperty("--gold", appearance.gold);
+        if (typeof appearance.sectionSpacing === "string" && /^\d+(\.\d+)?(rem|px)$/.test(appearance.sectionSpacing)) {
+          document.documentElement.style.setProperty("--section-spacing", appearance.sectionSpacing);
+          document.querySelectorAll(".section").forEach((section) => { section.style.paddingBlock = appearance.sectionSpacing; });
+        }
+        if (typeof appearance.fontBody === "string" && /^[A-Za-z0-9 ,'-]{1,80}$/.test(appearance.fontBody)) {
+          document.documentElement.style.setProperty("--font-body", '"' + appearance.fontBody + '", sans-serif');
+        }
+        if (typeof appearance.fontHeading === "string" && /^[A-Za-z0-9 ,'-]{1,80}$/.test(appearance.fontHeading)) {
+          document.documentElement.style.setProperty("--font-heading", '"' + appearance.fontHeading + '", Georgia, serif');
+        }
+        if (appearance.background && /^#[0-9a-f]{6}$/i.test(appearance.background)) document.body.style.backgroundColor = appearance.background;
+        if (appearance.theme) document.body.dataset.theme = appearance.theme;
+        if (appearance.layout) document.body.dataset.layout = appearance.layout;
+        if (appearance.animations === false) {
+          const motionStyle = document.createElement("style");
+          motionStyle.textContent = "body[data-animations='off'] *,body[data-animations='off'] *::before,body[data-animations='off'] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}";
+          document.head.append(motionStyle);
+          document.body.dataset.animations = "off";
+        }
 
-            const player = document.createElement("audio");
-            player.controls = true;
-            player.preload = "none";
-            player.src = record.audioUrl || record.previewUrl;
-            player.setAttribute("aria-label", `Preview ${record.originalName}`);
+        const seo = settings.seo || {};
+        const websiteName = settings.website?.name;
+        const ogSiteName = document.querySelector('meta[property="og:site_name"]');
+        if (ogSiteName && websiteName) ogSiteName.content = websiteName;
+        if (seo.title) document.title = seo.title;
+        const description = document.querySelector('meta[name="description"]');
+        if (description && seo.description) description.content = seo.description;
+        const ogTitle = document.querySelector('meta[property="og:title"]');
+        if (ogTitle && seo.title) ogTitle.content = seo.title;
+        const ogDescription = document.querySelector('meta[property="og:description"]');
+        if (ogDescription && seo.description) ogDescription.content = seo.description;
+        const ogImage = document.querySelector('meta[property="og:image"]');
+        if (ogImage && (seo.socialImage || profile.photoUrl)) ogImage.content = seo.socialImage || profile.photoUrl;
+        if (seo.canonicalUrl) {
+          let canonical = document.querySelector('link[rel="canonical"]');
+          if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.append(canonical); }
+          canonical.href = seo.canonicalUrl;
+        }
+        const robots = document.querySelector('meta[name="robots"]');
+        if (robots && seo.robots) robots.content = seo.robots;
 
-            const actions = document.createElement("div");
-            actions.className = "owner-record-actions";
-
-            if (record.status !== "published") {
-              const publish = document.createElement("button");
-              publish.type = "button";
-              publish.textContent = "Publish";
-              publish.addEventListener("click", async () => {
-                publish.disabled = true;
-                try {
-                  const result = await request(`/api/admin/audio/${encodeURIComponent(record.id)}/publish`, { method: "POST" });
-                  showMessage(message, result.message, "success");
-                  await refreshAudioList();
-                } catch (error) {
-                  publish.disabled = false;
-                  showMessage(message, error.message, "error");
-                }
-              });
-              actions.append(publish);
+        const sectionConfig = settings.sections || {};
+        const sectionItems = Array.isArray(sectionConfig.items) ? sectionConfig.items : [];
+        sectionItems.slice().sort((a, b) => Number(a.order || 0) - Number(b.order || 0)).forEach((item) => {
+          if (!item || typeof item.id !== "string" || !/^[a-z][a-z0-9-]{0,40}$/.test(item.id)) return;
+          let section = document.getElementById(item.id);
+          if (!section && item.title) {
+            section = element("section", "section section-light");
+            section.id = item.id;
+            const container = element("div", "container");
+            const header = element("div", "section-header");
+            header.append(element("h2", "section-title", String(item.title)));
+            container.append(header, element("p", "", String(item.content || "")));
+            section.append(container);
+            main.append(section);
+          }
+          if (section) {
+            section.hidden = item.enabled === false;
+            main.append(section);
+          }
+          const navLink = document.querySelector(`.primary-nav a[href="#${item.id}"]`);
+          if (navLink) {
+            navLink.parentElement.hidden = item.enabled === false;
+            if (item.label) navLink.textContent = item.label;
+          } else if (item.title && item.enabled !== false) {
+            const list = document.querySelector(".primary-nav .nav-list");
+            const entry = element("li");
+            const anchor = element("a", "nav-link", String(item.label || item.title));
+            anchor.href = "#" + item.id;
+            entry.append(anchor);
+            list.insertBefore(entry, list.querySelector(".nav-cta-item"));
+          }
+          const footerLink = document.querySelector(`.footer-navigation a[href="#${item.id}"]`);
+          if (footerLink) {
+            footerLink.parentElement.hidden = item.enabled === false;
+            if (item.label) footerLink.textContent = item.label;
+          } else if (item.title && item.enabled !== false) {
+            const list = document.querySelector(".footer-navigation .footer-links");
+            if (list) {
+              const entry = element("li");
+              const anchor = element("a", "", String(item.label || item.title));
+              anchor.href = "#" + item.id;
+              entry.append(anchor);
+              list.append(entry);
             }
-
-            const remove = document.createElement("button");
-            remove.type = "button";
-            remove.className = "danger";
-            remove.textContent = "Delete";
-            remove.addEventListener("click", async () => {
-              if (!window.confirm(`Delete "${record.originalName}"?`)) return;
-              remove.disabled = true;
-              try {
-                const result = await request(`/api/admin/audio/${encodeURIComponent(record.id)}`, { method: "DELETE" });
-                showMessage(message, result.message, "success");
-                await refreshAudioList();
-              } catch (error) {
-                remove.disabled = false;
-                showMessage(message, error.message, "error");
-              }
-            });
-            actions.append(remove);
-
-            item.append(heading, metadata, player, actions);
-            list.append(item);
-          });
-        } catch (error) {
-          showMessage(message, error.message, "error");
-        }
-      };
-
-      const configureUpload = () => {
-        const form = document.getElementById("owner-upload-form");
-        const input = document.getElementById("owner-audio-file");
-        const preview = document.getElementById("owner-upload-preview");
-        const message = document.getElementById("owner-upload-message");
-        const saveButton = document.getElementById("owner-save-button");
-
-        input.addEventListener("change", () => {
-          showMessage(message, "", "");
-          if (localPreviewUrl) URL.revokeObjectURL(localPreviewUrl);
-          localPreviewUrl = "";
-          preview.hidden = true;
-          preview.removeAttribute("src");
-          const file = input.files[0];
-          if (!file) return;
-          const extension = file.name.split(".").pop().toLowerCase();
-          if (!["mp3", "wav", "ogg", "m4a"].includes(extension)) {
-            input.value = "";
-            showMessage(message, "Choose an MP3, WAV, OGG, or M4A file.", "error");
-            return;
-          }
-          if (file.size === 0 || file.size > 20 * 1024 * 1024) {
-            input.value = "";
-            showMessage(message, file.size > 20 * 1024 * 1024 ? "The file exceeds the 20 MB limit." : "The selected file is empty.", "error");
-            return;
-          }
-          localPreviewUrl = URL.createObjectURL(file);
-          preview.src = localPreviewUrl;
-          preview.hidden = false;
-          preview.load();
-        });
-
-        form.addEventListener("submit", async (event) => {
-          event.preventDefault();
-          const file = input.files[0];
-          if (!file) {
-            showMessage(message, "Choose an audio file first.", "error");
-            return;
-          }
-          saveButton.disabled = true;
-          showMessage(message, "Saving your voice note…", "");
-          try {
-            const body = new FormData();
-            body.append("audio", file);
-            const result = await request("/api/admin/audio", { method: "POST", body });
-            showMessage(message, result.message, "success");
-            await refreshAudioList();
-          } catch (error) {
-            showMessage(message, error.message, "error");
-          } finally {
-            saveButton.disabled = false;
           }
         });
+        const footerText = document.querySelector(".footer-intro");
+        if (footerText && sectionConfig.footer) footerText.textContent = sectionConfig.footer;
+
+        if (seo.structuredDataEnabled !== false) {
+          let structuredData = {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": profile.name || "Mubtasim Fuad",
+            "jobTitle": profile.title || "",
+            "description": profile.bio || "",
+            "email": profile.email ? "mailto:" + profile.email : undefined,
+            "image": profile.photoUrl || undefined,
+            "sameAs": Object.values(social).filter((url) => typeof url === "string" && /^https?:\/\//i.test(url))
+          };
+          if (seo.structuredData && Object.keys(seo.structuredData).length) structuredData = seo.structuredData;
+          let dataScript = document.getElementById("portfolio-structured-data");
+          if (!dataScript) { dataScript = document.createElement("script"); dataScript.id = "portfolio-structured-data"; dataScript.type = "application/ld+json"; document.head.append(dataScript); }
+          dataScript.textContent = JSON.stringify(structuredData);
+        }
+
+        if (settings.website && settings.website.maintenanceMode) {
+          const notice = element("section", "section section-light");
+          const container = element("div", "container");
+          container.append(element("h1", "section-title", "Temporarily unavailable"), element("p", "", "This portfolio is temporarily offline for maintenance. Please check back soon."));
+          notice.append(container);
+          main.replaceChildren(notice);
+          const footer = document.querySelector(".site-footer");
+          if (footer) footer.hidden = true;
+        }
       };
 
-      const buildDashboard = (username) => {
-        loginCard.hidden = true;
-        dashboardCard.hidden = false;
-        document.getElementById("owner-name").textContent = username;
-        configureUpload();
-        refreshAudioList();
-      };
+      fetch("/api/public-settings", { headers: { Accept: "application/json" } })
+        .then((response) => { if (!response.ok) throw new Error("Portfolio settings unavailable."); return response.json(); })
+        .then((result) => applySettings(result.settings, result.managed || []))
+        .catch((error) => { console.error("Portfolio settings could not be loaded:", error); });
 
-      document.getElementById("owner-logout-button").addEventListener("click", async () => {
-        try {
-          await request("/api/admin/logout", { method: "POST" });
-          csrfToken = "";
-          dashboardCard.hidden = true;
-          loginCard.hidden = false;
-          loginForm.reset();
-          showMessage(loginMessage, "You have signed out.", "success");
-        } catch (error) {
-          showMessage(document.getElementById("owner-records-message"), error.message, "error");
-        }
-      });
-
-      loginForm.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        const button = loginForm.querySelector("button[type=submit]");
-        button.disabled = true;
-        showMessage(loginMessage, "Signing in…", "");
-        try {
-          const result = await request("/api/admin/login", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              username: loginForm.elements.username.value,
-              password: loginForm.elements.password.value
-            })
-          });
-          loginForm.reset();
-          await getCsrfToken();
-          buildDashboard(result.username);
-        } catch (error) {
-          showMessage(loginMessage, error.message, "error");
-        } finally {
-          button.disabled = false;
-        }
-      });
-
-      request("/api/admin/session")
-        .then(async (result) => {
-          await getCsrfToken();
-          buildDashboard(result.username);
+      fetch("/api/admin/session", { credentials: "same-origin", headers: { Accept: "application/json" } })
+        .then((response) => response.ok ? response.json() : null)
+        .then((result) => {
+          if (!result?.authenticated) return;
+          const ownerSettings = document.getElementById("owner-settings-item");
+          if (ownerSettings) ownerSettings.hidden = false;
         })
-        .catch((error) => {
-          if (error.status !== 401) showMessage(loginMessage, error.message, "error");
-        });
-
-      window.addEventListener("beforeunload", () => {
-        if (localPreviewUrl) URL.revokeObjectURL(localPreviewUrl);
-      });
+        .catch(() => {});
     })();
   </script>
   <script>
@@ -3301,6 +3099,7 @@ ul {
       "use strict";
 
       const audio = document.getElementById("voice-intro-audio");
+      if (!audio) return;
       const playButton = document.getElementById("voice-intro-play");
       const playIcon = document.getElementById("voice-intro-play-icon");
       const seek = document.getElementById("voice-intro-seek");
@@ -3353,7 +3152,6 @@ ul {
         })
         .then((voice) => {
           if (!voice.audioUrl) {
-            status.textContent = "The personal introduction is not available yet.";
             return;
           }
           audio.src = voice.audioUrl;
@@ -3363,7 +3161,7 @@ ul {
           status.textContent = "";
         })
         .catch(() => {
-          status.textContent = "The personal introduction could not be loaded right now.";
+          status.textContent = "";
         });
 
       playButton.addEventListener("click", async () => {
@@ -3387,6 +3185,9 @@ ul {
       audio.addEventListener("loadedmetadata", () => {
         duration.textContent = formatTime(audio.duration);
         updatePlayback();
+        playButton.disabled = false;
+        seek.disabled = false;
+        status.textContent = "";
       });
       audio.addEventListener("timeupdate", updatePlayback);
       audio.addEventListener("error", () => {
@@ -3409,6 +3210,7 @@ ul {
       "use strict";
 
       const card = document.getElementById("voice-recorder");
+      if (!card) return;
       const statusText = document.getElementById("recorder-status-text");
       const timer = document.getElementById("recorder-timer");
       const errorMessage = document.getElementById("recorder-error");
